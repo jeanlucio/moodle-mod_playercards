@@ -471,6 +471,8 @@ function playercards_supports(string $feature): mixed {
             return true;
         case FEATURE_COMPLETION_TRACKS_VIEWS:
             return true;
+        case FEATURE_GROUPS:
+            return true;
         // Not yet implemented: no backup/moodle2/ steplib yet (SCOPE.md 16, Fase 5).
         // Flip on only alongside the real implementation.
         case FEATURE_BACKUP_MOODLE2:

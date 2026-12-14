@@ -42,15 +42,17 @@ $PAGE->set_title(get_string('attemptsreport', 'mod_playercards', $instance->name
 $PAGE->set_heading($course->fullname);
 $PAGE->set_pagelayout('incourse');
 
-$sql = 'SELECT a.id, a.userid, a.aidifficulty, a.result, a.lpremaining, a.turnsplayed, a.score, a.timecreated
-          FROM {playercards_attempts} a
-          JOIN {user} u ON u.id = a.userid
-         WHERE a.playercardsid = :playercardsid
-      ORDER BY a.timecreated DESC';
-$attempts = $DB->get_records_sql($sql, ['playercardsid' => $instance->id]);
+$attempts = \mod_playercards\local\report_audience::get_attempts($cm, $context, (int) $instance->id);
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('attemptsreport', 'mod_playercards', $instance->name));
+groups_print_activity_menu($cm, $PAGE->url);
+
+if (\mod_playercards\local\report_audience::is_outside_every_group($cm, $context)) {
+    echo $OUTPUT->notification(get_string('notingroup'), \core\output\notification::NOTIFY_INFO);
+    echo $OUTPUT->footer();
+    exit;
+}
 
 if (empty($attempts)) {
     echo $OUTPUT->notification(get_string('noattemptsyet', 'mod_playercards'), 'info');
